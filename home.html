@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo MFC-2</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        .font-outfit {
+            font-family: "Outfit", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="font-outfit">
+    <main>
+        
+        <section class="w-full max-w-[450px] h-screen m-auto bg-slate-100 flex justify-center items-center">
+            <div id="message-body" role="alert" class="hidden alert  absolute top-0 left-1/2 -translate-x-1/2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    class="h-6 w-6 shrink-0 stroke-current">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="message"></span>
+            </div>
+            <div id="parent-account" class="w-full px-[24px]">
+                <div id="stat-view" class="text-center mb-[20px]">
+                    <div class="stats shadow bg-yellow-100">
+                        <div class="stat">
+                            <div class="stat-title text-lg">Available Balance</div>
+                            <div id="balance" class="stat-value">89400</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="parent-accordion" class="text-center mb-[20px]">
+                    <div class="join join-vertical lg:join-horizontal">
+                        <button data-target="section1"
+                            class="button-option btn btn-sm btn-neutral join-item bg-red-400">Add
+                            Money</button>
+                        <button data-target="section2"
+                            class="button-option btn btn-sm btn-primary join-item">Cashout</button>
+                        <button data-target="section3"
+                            class="button-option btn btn-sm btn-info join-item">Transaction</button>
+                        <button data-target="section4" class="button-option btn btn-sm btn-warning join-item">Total Add
+                            or Withdraw</button>
+                    </div>
+                </div>
+                <div id="section1" class="view-section bg-white rounded-2xl p-[32px] mt-[15px]">
+                    <form action="">
+                        <fieldset class="fieldset m-auto">
+                            <legend class="fieldset-legend text-[16px]">Add Amount</legend>
+                            <input id="add-money-input" type="text"
+                                class="input w-full text-[16px] bg-slate-100 py-[25px] px-[16px] rounded-3xl border-none"
+                                placeholder="Enter Amount" />
+                        </fieldset>
+                        <fieldset class="fieldset m-auto">
+                            <legend class="fieldset-legend text-[16px]">4 Digit Pin</legend>
+                            <input id="add-money-input-pin" type="text"
+                                class="input w-full text-[16px] bg-slate-100 py-[25px] px-[16px] rounded-3xl border-none"
+                                placeholder="Enter 4 Digit Pin" />
+                        </fieldset>
+                        <button id="add-money-button"
+                            class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl w-full mt-[15px] rounded-3xl bg-sky-500 text-white">Add
+                            Money</button>
+                    </form>
+                </div>
+                <div id="section2" class="view-section bg-white rounded-2xl p-[32px] mt-[15px] hidden">
+                    <form action="">
+                        <fieldset class="fieldset m-auto">
+                            <legend class="fieldset-legend text-[16px]">Cash Withdraw</legend>
+                            <input id="cash-withdraw-input" type="text"
+                                class="input w-full text-[16px] bg-slate-100 py-[25px] px-[16px] rounded-3xl border-none"
+                                placeholder="Enter Amount" />
+                        </fieldset>
+                        <fieldset class="fieldset m-auto">
+                            <legend class="fieldset-legend text-[16px]">4 Digit Pin</legend>
+                            <input id="cash-withdraw-pin-input" type="text"
+                                class="input w-full text-[16px] bg-slate-100 py-[25px] px-[16px] rounded-3xl border-none"
+                                placeholder="Enter 4 Digit Pin" />
+                        </fieldset>
+                        <button id="cash-withdraw-button"
+                            class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl w-full mt-[15px] rounded-3xl bg-red-400 text-white">Withdraw
+                            Money</button>
+                    </form>
+                </div>
+                <div id="section3" class="view-section hidden">
+                    <h1 id="available-transaction" class="text-center">Not Available Transaction</h1>
+                    <div class="overflow-x-auto">
+                        <table class="table table-zebra">
+                            <!-- head -->
+                            <thead id="transaction-header" class="hidden">
+                                <tr>
+                                    <th>Serial</th>
+                                    <th>Add Or Withdraw</th>
+                                    <th>Amount</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-history">
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="section4" class="hidden text-center">
+                    <div class="stats shadow bg-yellow-100">
+                        <div class="stat">
+                            <div class="stat-title text-lg">Initial Balance</div>
+                            <div id="initial" class="stat-value">89400</div>
+                            <hr>
+                            <div class="stat-title text-lg">Total Deposit</div>
+                            <div id="deposit" class="stat-value">0</div>
+                            <hr>
+                            <div class="stat-title text-lg">Total Withdraw</div>
+                            <div id="withdraw" class="stat-value">0</div>
+                            <hr>
+                            <div class="stat-title text-lg">Balance</div>
+                            <div id="remaining-balance" class="stat-value">89400</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- modal সব content শেষে -->
+    <dialog id="my_modal_1" class="modal">
+        <div class="modal-box">
+            <h3 class="text-lg font-bold">Hello!</h3>
+            <p class="py-4">Please add 100 or more</p>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/utilities.js"></script>
+    <script src="js/toggle.js"></script>
+    <script src="js/home.js"></script>
+
+</body>
+
+</html>
